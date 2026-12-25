@@ -17,9 +17,7 @@ try {
     auth: {
       type: 'custom',
       userId: 'A7S_hack',
-      parameters: {
-        token: 'test_token'
-      }
+      parameters: 'token=test_token'
     }
   });
   console.log('Connection succeeded with custom authentication.');

@@ -6,6 +6,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -15,8 +16,10 @@ jobs:
 
       - name: Install dependencies
         run: npm install @photonengine/realtime-core ws
+        timeout-minutes: 5
 
       - name: Run Photon connection test
         env:
           PHOTON_APP_ID: ${{ secrets.PHOTON_APP_ID }}
         run: node test.js
+        timeout-minutes: 5

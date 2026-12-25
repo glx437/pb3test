@@ -13,12 +13,23 @@ const client = await createRealtimeClient({
 });
 
 try {
-  await client.connect();
-  console.log('Connection succeeded. App ID is valid and anonymous auth is allowed.');
+  await client.connect({
+    auth: {
+      type: 'custom',
+      userId: 'A7S_hack',
+      parameters: {
+        token: 'test_token'
+      }
+    }
+  });
+  console.log('Connection succeeded with custom authentication.');
+  await client.disconnect();
+  process.exit(0);
 } catch (error) {
   if (isRealtimeError(error)) {
     console.log(`Connection failed (${error.code}): ${error.message}`);
   } else {
-    throw error;
+    console.log('Connection failed with unknown error:', error);
   }
+  process.exit(1);
 }

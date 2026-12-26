@@ -1,9 +1,9 @@
 import { createRealtimeClient, isRealtimeError } from '@photonengine/realtime-core';
 
-const appId = process.env.PHOTON_APP_ID?.trim();
+const appId = process.env.PHOTON_APP_ID;
 
 if (!appId) {
-  console.error('PHOTON_APP_ID is missing');
+  console.error('PHOTON_APP_ID secret is not set');
   process.exit(1);
 }
 
@@ -14,29 +14,20 @@ const client = await createRealtimeClient({
 
 try {
   await client.connect({
-    username: 'A7S_hack',
     auth: {
-      userId: 'A7S_hack',
       type: 'custom',
-      parameters: 'token=A7S_hack&user=A7S_hack',
-      data: {
-        token: 'A7S_hack',
-        user: 'A7S_hack'
-      }
+      userId: 'A7S_hack',
+      parameters: 'p=a&game=3&ref=A:A7S_hack&code=fake_code'
     }
   });
-  console.log('Connected successfully');
+  console.log('Connection succeeded with custom authentication.');
   await client.disconnect();
   process.exit(0);
 } catch (error) {
   if (isRealtimeError(error)) {
-    console.error(`Failed (${error.code}): ${error.message}`);
+    console.log(`Connection failed (${error.code}): ${error.message}`);
   } else {
-    console.error('Failed:', error);
-  }
-  try {
-    await client.disconnect();
-  } catch {
+    console.log('Connection failed with unknown error:', error);
   }
   process.exit(1);
 }

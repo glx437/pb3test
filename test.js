@@ -17,7 +17,7 @@ try {
     auth: {
       type: 'custom',
       userId: 'A7S_hack',
-      parameters: 'p=a&game=3&ref=A:A7S_hack&code=4/TPdB1ter7eJ7cQ0lGBa6p1Cn-sSHJEXmPJ7t1-v4_ds#'
+      parameters: 'p=a&game=3&ref=A:A7S_hack&code='
     }
   });
   console.log('Connection succeeded with custom authentication.');
